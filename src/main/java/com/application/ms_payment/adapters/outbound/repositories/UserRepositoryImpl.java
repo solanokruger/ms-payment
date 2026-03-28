@@ -48,4 +48,11 @@ public class UserRepositoryImpl implements UserRepository {
 
         return userEntity.map(userMapper::toDomain);
     }
+
+    @Override
+    public Optional<User> findByName(String name) {
+        Optional<JpaUserEntity> userEntity = this.jpaUserRepository.findByName(name);
+
+        return userEntity.map(userMapper::toDomain);
+    }
 }
